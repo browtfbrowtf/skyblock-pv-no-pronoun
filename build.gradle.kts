@@ -84,11 +84,11 @@ tasks.withType<KotlinCompile>().configureEach {
         jvmTarget.set(JvmTarget.JVM_25)
         allWarningsAsErrors = true
         optIn.addAll(
-            "tech.thatgravyboat.skyblockapi.api.events.remote.SkyBlockPvRequired",
+            "tech.thatgravyboat.skyblockapi.api.events.remote.ProfileViewerRequired",
             "kotlin.time.ExperimentalTime"
         )
         freeCompilerArgs.addAll(
-            "-Xnullability-annotations=@org.jspecify.annotations:warn",
+            "-Xnullability-annotations=@org.jspecify.annotations:ignore",
             "-Xcontext-sensitive-resolution",
         )
     }

@@ -1,12 +1,11 @@
 package me.owdding.skyblockpv.utils.displays
 
 import earth.terrarium.olympus.client.utils.Orientation
+import me.owdding.chroma.gradient.TextShader
 import me.owdding.lib.displays.Display
 import me.owdding.lib.displays.Displays
-import me.owdding.lib.rendering.text.TextShader
 import me.owdding.skyblockpv.SkyBlockPv
 import me.owdding.skyblockpv.utils.drawRoundedRec
-import me.owdding.skyblockpv.utils.render.RenderUtils.withTextShader
 import me.owdding.skyblockpv.utils.render.dropdown.createDropdownDisplay
 import me.owdding.skyblockpv.utils.render.dropdown.createDropdownOverlay
 import me.owdding.skyblockpv.utils.theme.PvColors
@@ -167,19 +166,6 @@ object ExtraDisplays {
 
             override fun extract(graphics: GuiGraphicsExtractor) {
                 display.extract(graphics)
-            }
-        }
-    }
-
-    fun textShader(shader: TextShader?, display: Display): Display {
-        return object : Display {
-            override fun getWidth() = display.getWidth()
-            override fun getHeight() = display.getHeight()
-
-            override fun extract(graphics: GuiGraphicsExtractor) {
-                graphics.withTextShader(shader) {
-                    display.extract(graphics)
-                }
             }
         }
     }
